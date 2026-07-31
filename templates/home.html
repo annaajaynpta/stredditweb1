@@ -19,6 +19,10 @@ Feed
 
             <p>{{ post.content }}</p>
 
+            <p class="post-author">
+             Posted by: {{ post.author.username }}
+            </p>
+
         </div>
 
     {% endfor %}

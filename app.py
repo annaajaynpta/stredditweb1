@@ -115,14 +115,21 @@ def create():
         db.session.add(new_post)
         db.session.commit()
 
-        return redirect("/create")
+        return redirect("/")
 
     return render_template(
         "create_post.html",
         template_form=form
     )
+@app.route("/delete/<post_id>",methods=["POST"])
+def delete(post_id):
+    post = Post.query.get(post_id)
 
-
+    db.session.delete(post)
+    db.session.commit()
+    flash("Post deleted successfully!")
+    return redirect("/profile")
+   
 with app.app_context():
     db.create_all()
 
