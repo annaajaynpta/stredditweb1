@@ -2,11 +2,11 @@ from flask import Flask, render_template, redirect, session, flash
 from werkzeug.security import generate_password_hash, check_password_hash
 from forms import PostForm, SignUp, LoginForm
 from models import db, Post, User
-
+import os
 
 app = Flask(__name__)
 
-app.config["SECRET_KEY"] = "mysecret"
+app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-secret-key")
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///streddit.db"
 
 db.init_app(app)
