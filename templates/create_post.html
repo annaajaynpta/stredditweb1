@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+Create Post
+{% endblock %}
+
+
+
+{% block content %}
+
+
+<h1>Create a New Discussion</h1>
+
+
+<form method="POST">
+
+
+    {{ template_form.hidden_tag() }}
+
+
+    {{ template_form.title.label }}
+
+    <br>
+
+    {{ template_form.title() }}
+
+
+
+    <br><br>
+
+
+
+    {{ template_form.content.label }}
+
+    <br>
+
+    {{ template_form.content() }}
+
+
+
+    <br><br>
+
+
+
+    {{ template_form.submit() }}
+
+
+</form>
+
+
+{% endblock %}

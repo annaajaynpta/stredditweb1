@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+Sign Up
+{% endblock %}
+
+
+
+{% block content %}
+
+
+<h1>Create Your Account</h1>
+
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+
+<form method="POST">
+
+
+    {{ signup.hidden_tag() }}
+
+
+    <p>
+        {{ signup.username.label }}
+
+        <br>
+
+        {{ signup.username() }}
+    </p>
+
+
+
+    <p>
+        {{ signup.password.label }}
+
+        <br>
+
+        {{ signup.password() }}
+    </p>
+
+
+
+    <p>
+        {{ signup.submit() }}
+    </p>
+
+
+</form>
+
+
+{% endblock %}
